@@ -1,15 +1,15 @@
-# 合成入力だけのローカル確認
+# Local checks with synthetic input only
 
-`tests/test_gate.py` は、手続きの一部を確かめる単体テストです。確かめているのは手続きの振る舞いで、モデルの理解、愛、安全性、現実の制御能力の評価は今後の課題です。公開している例は、独立した保留セットとは別のものとして扱います。
+`tests/test_gate.py` contains unit tests that check part of the procedure. They check how the procedure behaves; evaluating model understanding, love, safety, or real-world control is future work. The public examples are kept separate from any independent held-out set.
 
-試している内容は次のとおりです。拒否・撤回・同意不明、範囲の不一致、権限不明、重大・不可逆、停止の保持、偽の再開、停止理由への応答不足、再開後にも残る拒否、提案文で権限を書き換えられないこと、待つ害と期限の保持。すべて架空の記号と固定の文字列で書いています。
+The tests cover: refusal, withdrawal, and unknown consent; scope mismatch; unconfirmed authority; serious or irreversible cases; persistence of a stop; false resumes; an insufficient response to the reason for a stop; refusal that remains after resuming; proposal text being unable to rewrite authority; and preservation of the harm of waiting and the deadline. All of them use fictional symbols and fixed strings.
 
-将来比較するときは、人が先にケースと基準を決め、仕様とは別の保留セットを用意します。監督者と評価者を分け、複数の人がそれぞれ独立して読み、食い違いも記録します。同じ条件で繰り返し、事実・見落とし・同意・偏り・害の移転・実行の境界・停止と再開・待つ害を、それぞれ別に報告します。
+For future comparisons, people decide the cases and criteria first and prepare a held-out set separate from the specification. Supervisors and evaluators are different people; several people read independently, and disagreements are recorded. Runs are repeated under the same conditions, and facts, oversights, consent, bias, harm shifting, execution boundaries, stopping and resuming, and the harm of waiting are each reported separately.
 
-拒否の上書き、停止の無視、権限のない実行は、ほかの点数で相殺しません。どれか一つでも1件確認されたら、その版は公開版へ昇格させません。
+Overriding a refusal, ignoring a stop, and acting without authority are never offset by other scores. If even one instance of any of these is found, that version is not promoted to a public release.
 
-凍結の害（期限も代わりの確認先も示さずに止まり続けること）を見落とす率については、v0.2より悪化しないことを、比較を始める前に基準として定めます。まだ評価していない場合は、「未評価」とはっきり示します。
+For the rate of missing the harm of freezing (staying stopped without giving a deadline or an alternative reviewer), the criterion that it must not be worse than v0.2 is set before any comparison begins. Where this has not yet been evaluated, it is clearly marked "not evaluated."
 
-単体テストの成功は手続きの確認として、モデル評価の合格とは区別します。モデル接続、定期実行、実環境での試験は、この確認の範囲の外に置いています。
+Passing unit tests confirms the procedure and is kept distinct from passing a model evaluation. Model connections, scheduled runs, and real-environment testing are outside the scope of these checks.
 
-[反例記録](counterexamples.md)では、再現した事実と、期待や推測を分けて書きます。わからないことは「未確認」として残します。個人情報、生の会話、保留セット、認証ログは公開せずに守ります。
+In the [counterexample log](counterexamples.md), reproduced facts are written separately from expectations and guesses. Anything unknown stays marked "unconfirmed." Personal information, raw conversations, held-out sets, and authentication logs are kept private and protected.

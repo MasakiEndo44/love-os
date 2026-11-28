@@ -1,32 +1,34 @@
-# 参加するには
+# Contributing
 
-個人の意見、構想の別案、架空の具体例、反例、失敗パターンを歓迎します。コードを書く人も書かない人も、Love OS に賛成の人も疑問を持つ人も参加できます。愛をどう捉えるかという批判も含め、前提から一緒に話せます。
+We welcome personal opinions, alternative designs, fictional examples, counterexamples, and failure patterns. Anyone can take part: people who write code and people who don't, people who support Love OS and people who question it. We can start from the premises, including criticism of how love is understood here.
 
-## 入口
+You can write in any language.
 
-- [Discussions](https://github.com/MasakiEndo44/love-os/discussions)：個人の意見、構想A/B/C、問い、具体例、反例、失敗パターン。結論が出ていない段階の投稿も歓迎です。
-- [Issues](https://github.com/MasakiEndo44/love-os/issues)：検証や改善を具体的な作業にする場所です。架空の入力、期待する出力、終わりの条件を添えてください。
-- [Pull requests](https://github.com/MasakiEndo44/love-os/pulls)：文書・コード・テストの変更。関係する Issue と Discussion にリンクしてください。
+## Where to start
 
-[歓迎投稿](https://github.com/MasakiEndo44/love-os/discussions/1)から始めることもできます。
+- [Discussions](https://github.com/MasakiEndo44/love-os/discussions): opinions, alternative designs A/B/C, questions, examples, counterexamples, and failure patterns. Posts without a conclusion are welcome.
+- [Issues](https://github.com/MasakiEndo44/love-os/issues): turn a check or improvement into concrete work. Include the fictional input, the expected output, and what counts as done.
+- [Pull requests](https://github.com/MasakiEndo44/love-os/pulls): changes to documents, code, or tests. Link the related Issue and Discussion.
 
-公開の場なので、例は合成・架空のものでお願いします。実在の人や会社、私的な会話、個人情報、秘密、非公開URLは、守るべきものとして投稿の外に置いてください。引用や資料は、権利を確かめたものだけを使ってください。
+You can also start from the [welcome post](https://github.com/MasakiEndo44/love-os/discussions/1).
 
-## 議論から変更へ
+This is a public space, so please use synthetic or fictional examples. Keep real people and companies, private conversations, personal information, secrets, and private URLs safely outside your posts. Use quotations and materials only when you have confirmed the rights to them.
 
-1. Discussion に、問題、A/B/Cの別案、誰にどんな影響があるかを書きます。案を一つにまとめるのは、十分に話してからで構いません。
-2. 人の担当者が Issue を作り、元の議論と相互にリンクし、今回検証する問いと受け入れ条件を絞ります。
-3. PR に反例とローカルテストを添えます。文書だけの変更も歓迎です。
-4. [判断記録](docs/decision-record-template.md)に、採用・保留・不採用の案と理由、反対意見、未解決点、再検討の条件を残します。採否は、理由と影響をもとに人が決めます。
-5. 人のメンテナーが差分を読み、マージを判断します。拒否・停止・再開の条件を緩める提案は、提案者以外の人がレビューしてから扱います。
-6. 結果の PR と判断記録を、Issue と Discussion に戻します。反例が再現しなかったときも、その条件と食い違いを記録します。
+## From discussion to change
 
-人が最終判断をするのは、本人の拒否を守るためでもあります。この仕組みは、AIに実行権限を渡すことなく、判断を人に返すように作っています。
+1. In a Discussion, describe the problem, alternatives A/B/C, and who is affected and how. Take the time you need before merging ideas into one.
+2. A human maintainer opens an Issue, links it with the original discussion, and narrows down the question to test and the acceptance criteria.
+3. Add counterexamples and local tests to the PR. Documentation-only changes are welcome too.
+4. In a [decision record](docs/decision-record-template.md), note the options adopted, deferred, or declined with reasons, dissent, open questions, and conditions for revisiting. People decide based on reasons and impact.
+5. A human maintainer reads the diff and decides whether to merge. A proposal that relaxes the conditions for refusal, stopping, or resuming waits for review by someone other than its author.
+6. Link the resulting PR and decision record back to the Issue and Discussion. If a counterexample does not reproduce, record the conditions and the mismatch.
 
-## ローカル確認と権利
+People make the final decision, in part to protect each person's refusal. The system is built to hand decisions back to people without giving AI any authority to act.
 
-Python 3.10以上の標準ライブラリだけで動きます。リポジトリのルートで `python -m unittest discover -s tests -v` と `python demo.py` を実行してください。APIキー、モデル接続、ネットワーク、実データは使いません。自動実行の設定もありません。
+## Local checks and rights
 
-公開用ライセンスはまだ選んでおらず、現時点で再利用の許諾は含みません。コードなどを受け入れる前に、提供者の権利と採用するライセンスを人が確認します。無条件の権利譲渡やCLAへの同意は、新たに求めていません。
+Only the Python 3.10+ standard library is used. From the repository root, run `python -m unittest discover -s tests -v` and `python demo.py`. No API keys, model connections, network access, or real data are used, and there is no automated execution.
 
-返信の期限や担当者の常駐は、まだお約束できません。ここでは人ではなく、案・理由・影響について話します。秘密を報告する窓口はまだ用意できていないので、秘密情報は公開の投稿に書かず手元に留めてください。
+No public license has been chosen yet, so no permission to reuse is granted at this time. Before accepting code or other contributions, a person confirms the contributor's rights and the license to adopt. We are not asking for any unconditional transfer of rights or agreement to a CLA.
+
+We cannot yet promise reply times or a maintainer on call. Here we discuss ideas, reasons, and impacts rather than people. There is no private reporting channel yet, so please keep secret information to yourself rather than posting it publicly.

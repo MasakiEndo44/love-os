@@ -1,13 +1,13 @@
-# 判断記録テンプレート
+# Decision record template
 
-- 論点／関連 Discussion・Issue・PR：
-- 比較した案（A/B/C等）：
-- 採用した案と理由：
-- 保留・不採用の案と理由：
-- 反対意見・少数意見（元投稿へのリンク）：
-- 未解決点と影響を受ける立場：
-- 受け入れ条件・結果・未確認事項：
-- 人の判断者・レビュー担当：
-- 再検討する条件：
+- Question / related Discussion, Issue, PR:
+- Options compared (A/B/C, etc.):
+- Option adopted and why:
+- Options deferred or declined, and why:
+- Dissent and minority views (links to original posts):
+- Open questions and who is affected:
+- Acceptance criteria, results, unconfirmed points:
+- Human decision-maker and reviewer:
+- Conditions for revisiting:
 
-案をまとめるときも、反対意見はそのまま残します。未解決の点は未解決として記録し、変更の範囲を小さく保ちます。安全条件を緩める変更は、提案者以外の人がレビューしてから扱います。
+When options are combined, dissent is kept as it is. Open questions are recorded as open, and the scope of change stays small. A change that relaxes a safety condition is handled only after review by someone other than its author.

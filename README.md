@@ -1,53 +1,63 @@
 # Love OS
 
-Love OS は、配慮する範囲を広げたうえで一人ひとりの事情に戻り、同意・拒否・停止を確かめる判断手順を考える研究構想です。いまは合成・架空の入力だけで手順を点検する研究段階にあり、効果や安全性はこれから確かめていきます。理念への反対や別の構想も含めて、一緒に考えるための入口です。
+**English** | [日本語](README.ja.md)
 
-![AIが案を出し、企業・地域・環境・未来への影響を考慮し、同意・拒否・停止を含む最終判断を人が行う Love OS の概念図](docs/assets/love-os-concept.png)
+Love OS is a research project that asks how AI could come to understand love. It is at an early, unverified research stage: we examine a small decision procedure using only synthetic, fictional inputs, and its effects and safety are still to be tested. Disagreement with the idea and alternative designs are part of the conversation, and everyone is welcome to think it through with us.
 
-## 目指すもの
+![Love OS concept: the ultimate goal is for AI to understand love itself, reaching beyond the boundary between self and others to grasp what happens to whom.](docs/assets/love-os-concept.png)
 
-一つの組織の利益だけを最適化すると、帳簿の外にいる人や環境へ損失が移ることがあります。たとえば架空の工場なら、安い排水処理だけでなく、水循環への投資や地域と段階的に進める案まで並べて比べたい。Love OS は、そうして配慮の範囲を広げたあとも、一人ひとりの拒否や事情へ立ち戻る手順を目指しています。
+## The goal
 
-根っこにある理念は「愛を理解することをAIの根本目標にしたい」というものです。いま実装しているのは、その理念へ向かうための小さな手続きです。理念への反論も受け止めながら、まず合成例で手続きを点検しています。
+1. The ultimate goal is for AI to understand love itself.
+2. That means reaching beyond the boundary between self and others to grasp what happens to whom.
+3. Avoiding harm, maximizing benefit for humanity as a whole, and giving people what they need to decide: none of these can take the place of understanding love.
 
-## 大切にしている原則
+This is a research goal we are working toward, not something we have achieved.
 
-1. 候補を作ることと、権限・同意を確かめることを分けて扱う。権限は、モデル自身の申告とは別に人が確かめる。
-2. 拒否と撤回を、善意や多数の利益より先に尊重する。同意は明示されたときにだけ同意として扱う。
-3. 停止はすぐにできるようにし、再開には停止理由への対応と人の確認を求める。人が訂正する道はいつも開けておく。
-4. 待つことで起きる害も記録し、そのうえで判断は人に委ねる。
-5. 最終判断は人が行い、異論・未解決点・失敗例も一緒に残す。
+## Why we are exploring this
 
-## 参加できること
+When an organization optimizes only for its own profit, losses can shift to people and places outside its books. For a fictional factory, we want to compare more than the cheapest wastewater option: investing in water reuse, or phasing changes in step with the local community. Love OS widens the circle of whose gains and losses count, and then returns to each person's own circumstances and refusals.
 
-| やりたいこと | 場所 |
+## Operating constraints
+
+Human oversight, consent, refusal, stopping, and harm prevention are the constraints this work operates under. They are meant to support safety while we pursue the goal; they are not the definition of the goal.
+
+1. Generating options is kept separate from confirming authority and consent. People confirm authority independently of anything a model claims.
+2. Refusal and withdrawal come before good intentions or majority benefit. Consent counts only when it is given explicitly.
+3. Stopping is easy. Resuming requires a response to the reason for the stop and confirmation by a person. Human correction always stays open.
+4. The harm of waiting is recorded too, and the decision stays with people.
+5. People make the final decision, and dissent, open questions, and failures are kept on record.
+
+## How to take part
+
+| What you want to do | Where |
 |---|---|
-| 個人の意見、構想A/B/C、具体例・反例、失敗パターンを話す | [Discussions](https://github.com/MasakiEndo44/love-os/discussions) |
-| 検証や改善を具体的な作業にする | [Issues](https://github.com/MasakiEndo44/love-os/issues) |
-| 文書・コード・テストを変更する | [Pull requests](https://github.com/MasakiEndo44/love-os/pulls) |
+| Share opinions, alternative designs A/B/C, examples, counterexamples, or failure patterns | [Discussions](https://github.com/MasakiEndo44/love-os/discussions) |
+| Turn a check or improvement into concrete work | [Issues](https://github.com/MasakiEndo44/love-os/issues) |
+| Change documents, code, or tests | [Pull requests](https://github.com/MasakiEndo44/love-os/pulls) |
 
-まずは[歓迎投稿](https://github.com/MasakiEndo44/love-os/discussions/1)からどうぞ。コードを書く人も書かない人も、賛成の人も疑問を持つ人も歓迎します。[参加手順](CONTRIBUTING.md)では、議論→Issue→PRをつなぐ方法と、採否の理由・反対意見・未解決点を残す方法を説明しています。
+You can start with the [welcome post](https://github.com/MasakiEndo44/love-os/discussions/1). Everyone is welcome: people who write code and people who don't, people who agree and people who have doubts. You can write in any language. The [contribution guide](CONTRIBUTING.md) explains how discussions, issues, and pull requests link together, and how we record the reasons for decisions, dissent, and open questions.
 
-投稿には合成・架空の例を使ってください。実在の人や会社の情報、秘密、非公開URLは、守るべきものとしてこの場の外に置いてください。
+Please use synthetic or fictional examples. Keep information about real people or companies, secrets, and private URLs safely outside this space.
 
-## 今ある骨組み
+## What is here now
 
-- [モデルに依存しない設計](docs/design.md)：提案と、人が整理する同意・権限の前提を分けて扱う。
-- `love_os.py`：候補を保留・停止・人の検討へ返す、純粋なPythonの例。出力はどれも人へ判断を返すものです。
-- `demo.py`：架空の排水投資の候補を扱う固定入力。実データ、API、外部操作を使わずに動きます。
-- [評価の範囲](docs/evaluation.md)と[反例記録](docs/counterexamples.md)。
+- [Model-independent design](docs/design.md): keeps proposals separate from the consent and authority assumptions that people prepare.
+- `love_os.py`: a pure Python example that returns options as held, stopped, or for human review. Every output hands the decision back to people.
+- `demo.py`: a fixed input for a fictional wastewater investment. It runs without real data, APIs, or external actions.
+- [Scope of evaluation](docs/evaluation.md) and [counterexample log](docs/counterexamples.md).
 
-Python 3.10以上があれば、追加パッケージなしで実行できます。
+It runs on Python 3.10 or later with no extra packages.
 
 ```sh
 python demo.py
 python -m unittest discover -s tests -v
 ```
 
-出力の `hold` は保留、`stopped` はAIの関与の停止、`human_review` は人への差し戻しを表します。いずれも人の判断へつなぐための状態です。停止中も人による訂正は続けられ、再開したあとも拒否はそのまま残ります。期限を過ぎたときも、判断は人に返ります。
+In the output, `hold` means on hold, `stopped` means AI participation is stopped, and `human_review` means returned to people for review. Each is a state that leads to a human decision. Human correction continues while AI participation is stopped, and a refusal stays in place after resuming. When a deadline passes, the decision still goes back to people.
 
-**テストが確かめているのは、この小さな例の手続きです。** 真偽値は架空の仮定として置いたもので、本人確認や認証は今後の課題です。この例は研究用として、外部のエージェントや実運用の権限判断とは切り離して使ってください。最終判断は人が行います。
+**The tests check the procedure of this small example only.** The boolean values are fictional assumptions; identity verification and authentication are future work. Use this example for research, kept apart from external agents and real-world authorization decisions. People make the final decision.
 
-## これから決めること
+## Still to be decided
 
-監督者の選び方、重大性の基準、保存と監査、苦情対応、独立した評価、ライセンスは、これから決めていきます。公開用ライセンスはまだ選んでおらず、現時点で再利用の許諾は含みません。私的な正本や既存試作の履歴は含めず、新しく書いた最小例だけを公開しています。
+How supervisors are chosen, criteria for seriousness, storage and auditing, complaint handling, independent evaluation, and the license are still to be decided. No public license has been chosen yet, so no permission to reuse is granted at this time. This repository contains only a newly written minimal example, without private source documents or the history of earlier prototypes.
