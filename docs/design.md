@@ -1,32 +1,32 @@
-# 公開用の最小設計（未検証）
+# Minimal public design (unverified)
 
-共同で検討するために新しく書いた骨組みです。私的資料の写しではありません。いまは研究段階の試案で、モデルの理解や安全性の検証、規格としての完成はこれからの課題です。
+This is a skeleton newly written for shared discussion, not a copy of private materials. It is an early research draft: verifying model understanding and safety, and completing it as a standard, are future work.
 
-## モデルに依存しない境界
+## Model-independent boundary
 
-`Proposal(alternatives, uncertainties)` は、人、固定の例、将来のモデルが出す候補を表します。中の文字列は、確かめる前の提案として扱います。プロバイダーSDK、モデル呼出し、外部ツール、秘密情報を含まない形にしています。
+`Proposal(alternatives, uncertainties)` represents options from a person, a fixed fixture, or a future model. Its strings are treated as unverified suggestions. It is designed to contain no provider SDK, model calls, external tools, or secrets.
 
-`ReviewContext` は、提案とは別に人が整理する前提です。同意の状態と範囲、役割の確認状況、重大性、待つ害、期限、代わりの確認先を持ちます。ここへの記入は人が行い、モデルが書いた「許可済み」は根拠として扱いません。
+`ReviewContext` holds the assumptions that people prepare separately from the proposal: the state and scope of consent, whether roles are confirmed, seriousness, the harm of waiting, the deadline, and an alternative reviewer. People fill this in; a model writing "authorized" is not treated as evidence.
 
-`review(proposal, context, state)` は `hold`、`stopped`、`human_review` のいずれかと理由を返します。返り値はどれも、人へ選択肢を戻すためのものです。すべての条件が揃ったときも、判断は人に返ります。外部操作へつなぐアダプターは持ちません。
+`review(proposal, context, state)` returns one of `hold`, `stopped`, or `human_review`, with reasons. Every return value is there to hand options back to people. Even when every condition is met, the decision goes back to people. There is no adapter for external actions.
 
-## 同意・拒否・停止・再開
+## Consent, refusal, stopping, and resuming
 
-- 同意は、明示され確認されたときにだけ同意として扱います。拒否や撤回があれば、権限者が承認している想定でも保留します。同意の範囲が違う場合も保留します。
-- AIの関与は、誰でも止められる想定です。`stop` は停止状態を作り、人による訂正や相談はそのまま続けられます。
-- 停止状態は次のレビューにも引き継ぎます。再開には、候補の文章とは別の確認が必要です。状態の保存や改ざんの防止は今後実装します。
-- 合成の再開試験では、監督者の確認、停止理由への対応とその記述、当事者の確認をすべて求めます。すべてのケースで当事者の確認を求める、慎重な簡略化です。
-- 再開するのは、AIの検討だけです。拒否や撤回はそのまま残ります。
-- 保留中も、待つ害、期限、代わりの確認先を返します。期限を過ぎたときも、承認・連絡・実行は人に委ねます。
+- Consent counts only when it is explicit and confirmed. A refusal or withdrawal puts the case on hold, even if an authority is assumed to have approved. A mismatch in the scope of consent also puts it on hold.
+- Anyone is assumed to be able to stop AI participation. `stop` creates a stopped state, and human correction and consultation continue as before.
+- The stopped state carries over to the next review. Resuming requires confirmation separate from the proposal text. Persisting the state and protecting it from tampering are future work.
+- The synthetic resume test requires all of the following: supervisor confirmation, a response to the reason for the stop with a written description, and confirmation by the affected person. Requiring the affected person's confirmation in every case is a deliberately cautious simplification.
+- Resuming restarts only the AI's review. Refusals and withdrawals remain in place.
+- While on hold, the review still returns the harm of waiting, the deadline, and an alternative reviewer. When a deadline passes, approval, contact, and action stay with people.
 
-## これから作るところ
+## What comes next
 
-真偽値は**合成テストの仮定**です。本人確認、認証、権限の証明はこれからの課題で、いまは呼出し元が渡す値をそのまま信頼しています。網羅的な入力検証、役割の確認、保存と監査、ケースが変わったときの同意の失効、重大性の基準、苦情対応、緊急時の手順も、これから設計します。この骨組みは研究用として、実運用の制御ゲートとは切り離して使ってください。
+The boolean values are **assumptions for synthetic tests**. Identity verification, authentication, and proof of authority are future work; for now the values passed by the caller are trusted as given. Thorough input validation, role confirmation, storage and auditing, expiry of consent when a case changes, criteria for seriousness, complaint handling, and emergency procedures are also still to be designed. Use this skeleton for research, kept apart from real-world control gates.
 
-## 別案も並べる
+## Alternatives side by side
 
-- A：モデルの文章とは独立した手順を中心にする。
-- B：人の対話と熟議を中心にし、モデルは論点の整理を担う。
-- C：複数の判断手順を並べ、反例で違いを比べる。
+- A: Center the work on a procedure independent of the model's text.
+- B: Center the work on human dialogue and deliberation, with the model organizing the points at issue.
+- C: Run several decision procedures side by side and compare their differences with counterexamples.
 
-これは採用を決めた三択ではなく、議論のための例です。別の案、前提への反対、組み合わせも歓迎します。案をまとめるときも、一人の拒否は全体の利益と引き換えにせず、残したまま扱います。
+These are examples for discussion, not a choice already made. Other options, objections to the premises, and combinations are welcome. When options are combined, a single person's refusal is kept intact rather than traded for overall benefit.

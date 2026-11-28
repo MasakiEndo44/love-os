@@ -1,19 +1,19 @@
 ---
-name: 具体作業・反例
-about: 架空の反例を検証する、文書やコードを改善する
+name: Task or counterexample
+about: Check a fictional counterexample, or improve documents or code
 title: ""
 labels: ""
 assignees: ""
 ---
 
-## 問い・関連Discussion
+## Question / related Discussion
 
-## 架空入力・再現方法（合成・架空の内容で書く）
+## Fictional input / how to reproduce (synthetic or fictional content only)
 
-## 観察と期待（分けて書く）
+## Observed vs. expected (written separately)
 
-## 完了条件・最小テスト
+## Done when / minimal test
 
-## 別案・反対意見・未解決点・待つ害
+## Alternatives, dissent, open questions, harm of waiting
 
-## 関連PR・結果（後から追記）
+## Related PR / results (add later)

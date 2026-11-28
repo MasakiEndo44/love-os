@@ -1,15 +1,15 @@
-## 問題と変更後の振る舞い
+## Problem and behavior after the change
 
-## 関連Issue・Discussion
+## Related Issue / Discussion
 
-## 検証したこと／未確認のこと
+## What was checked / what remains unconfirmed
 
-## 採否理由・反対意見・未解決点
+## Reasons for the decision, dissent, open questions
 
-必要に応じて、docs/decision-record-template.md で判断記録を追加してください。
+If needed, add a decision record using docs/decision-record-template.md.
 
-- [ ] 公開してよい新しい内容だけで構成した（個人情報・秘密・非公開原本は手元に残した）
-- [ ] 拒否・同意・停止・再開の変更点を書いた（変更なしの場合はその旨）
-- [ ] 判断を人へ返す構成のまま保った（外部操作・モデル接続・定期実行は加えていない）
-- [ ] テスト結果を、手続きの確認として説明した（安全の保証や制御の実証とは区別した）
-- [ ] 権利とライセンスの未決事項を確認した
+- [ ] Contains only new content that is fine to publish (personal information, secrets, and private source documents stay local)
+- [ ] Describes changes to refusal, consent, stopping, and resuming (or states that there are none)
+- [ ] Keeps the design handing decisions back to people (no external actions, model connections, or scheduled runs added)
+- [ ] Describes test results as checks of the procedure (kept distinct from safety guarantees or proof of control)
+- [ ] Checked the open questions on rights and licensing
